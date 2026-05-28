@@ -1,0 +1,16 @@
+name: Mirror crossfire-arch from SourceForge
+
+on:
+  schedule:
+    - cron: "30 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone bare repo from SourceForge
+        run: git clone --bare https://git.code.sf.net/p/crossfire/crossfire-arch .
+
+      - name: Push mirror to GitHub
+        run: git push --mirror "https://x:${{ secrets.SF_MIRROR_TOKEN }}@github.com/tannerrj/crossfire-arch-mirror.git"
