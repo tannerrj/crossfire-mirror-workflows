@@ -1,0 +1,16 @@
+name: Mirror crossfire-server from SourceForge
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # runs every 6 hours
+  workflow_dispatch:          # allows manual trigger from Actions tab
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone bare repo from SourceForge
+        run: git clone --bare https://git.code.sf.net/p/crossfire/crossfire-server .
+
+      - name: Push mirror to GitHub
+        run: git push --mirror "https://x:${{ secrets.SF_MIRROR_TOKEN }}@github.com/tannerrj/crossfire-server.git"
